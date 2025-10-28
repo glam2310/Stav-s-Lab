@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stav's Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Stav's Lab</h1>
+    <nav>
+      <button onclick="scrollToSection('about')" class="menu-btn">About</button>
+      <button  onclick="scrollToSection('projects')" class="menu-btn">My Projects</button>
+      <button  onclick="scrollToSection('contact')" class="menu-btn">Contact</button>
+    </nav>
+  </header>
+  
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        A third-year Computer Science student at MTA with a strong focus on practical, hands-on learning.
+        This portfolio includes projects from my studies as well as independent work.</p>
+    </section>
+    
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="project-list">
+        <a href="projects/tank-battle.html" class="project-card">
+          <h3>Tank Battle – C++ Console Game</h3>
+          <p>Tank Battle is an object-oriented tank combat game written in C++ as part of an academic course project.</p>
+        </a>
+        <div class="project-card" style="opacity: 0.6; cursor: default;">
+          <h3>Cooking up something new...</h3>
+          <p>New projects in the works - stay tuned!</p>
+        </div>
+        <div class="project-card" style="opacity: 0.6; cursor: default;">
+          <h3>Cooking up something new...</h3>
+          <p>New projects in the works - stay tuned!</p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contact-form">
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="contact-btn">Send</button>
+      </form>
+      <div id="form-status"></div>
+    </section>
+
+  <footer>
+    &copy; 2025  Stav's Lab
+  </footer>
+  
+  </main>
+
+  <!-- Background sparkles container -->
+  <div id="sparks-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tank Battle - C++ Console Game | Stav's Lab</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div id="sparks-container"></div>
+  
+  <div class="project-detail-container">
+    <a href="../index.html" class="menu-btn">Back to Projects</a>
+    
+    <div class="project-header">
+      <h1>Tank Battle – C++ Console Game</h1>
+      <div class="project-meta">
+        <span>OOP</span>
+        <span>C++</span>
+        <span>Custom file parsing and structured I/O</span>
+      </div>
+    </div>
+    
+    <div class="project-content">
+      <!-- Project Description -->
+      <section class="project-section">
+        <h2>Project Description</h2>
+        <p>
+          Tank Battle is an object-oriented (OOP) console game developed in C++ as part of an academic project.
+          The game features tanks, mines, walls, and dynamic gameplay across multiple screens,
+          with optional computer players, recording functionality, and automated result validation.
+        </p>
+      </section>
+      
+      <!-- Key Features -->
+      <section class="project-section">
+        <h2>Key Features</h2>
+        <ul class="features-list">
+          <li>Multiple tanks per player</li>
+          <li>Multiple levels (game progresses through several .screen files).</li>
+          <li>Human vs Human, Human vs Computer, and Computer vs Computer modes.</li>
+          <li>Save & Load functionality for gameplay using .steps and .result files.</li>
+          <li>Silent mode: run the game and validate results automatically.</li>
+          <li>Step-by-step screen loading in lexicographical order.</li>
+          <li>Full control system per tank track and shooting mechanism.</li>
+          <li>Score tracking per screen and across the session.</li>
+        </ul>
+      </section>
+      
+      <!-- Screenshots -->
+      <section class="project-section">
+        <h2>Game Screenshots</h2>
+        <div class="project-images">
+          <!-- Add your project images here -->
+          <img src="tank-battle-screenshot" alt="Tank Battle Screenshot 1" class="project-image">
+        </div>
+        <p style="margin-top: 20px; color: rgba(255,255,255,0.6);">
+        </p>
+      </section>
+      
+      <!-- Source Code Files -->
+      <section class="project-section">
+        <h2>Source Code Files</h2>
+        <p>Browse the source code files below. Click on a file to view its contents.</p>
+        
+        <div class="code-file-list">
+          <button class="code-file-btn" onclick="loadCodeFile('Tank.h', this)">Tank.h</button>
+          <button class="code-file-btn" onclick="loadCodeFile('Tank.cpp', this)">Tank.cpp</button>
+          <button class="code-file-btn" onclick="loadCodeFile('Board.h', this)">Board.h</button>
+          <button class="code-file-btn" onclick="loadCodeFile('Board.cpp', this)">Board.cpp</button>
+          <button class="code-file-btn" onclick="loadCodeFile('GameRegular.h', this)">GameRegular.h</button>
+          <button class="code-file-btn" onclick="loadCodeFile('GameRegular.cpp', this)">GameRegular.cpp</button>
+        </div>
+        
+        <div id="code-viewer" class="code-viewer">
+          <div class="code-viewer-header">
+            <span id="code-filename">Select a file to view</span>
+          </div>
+          <div class="code-viewer-content">
+            <pre id="code-content"><code>// Select a file from above to view its contents</code></pre>
+          </div>
+        </div>
+      </section>
+  </div>
+  
+  <script src="../script.js"></script>
+  <script>
+    async function loadCodeFile(filename, button) {
+      const codeContent = document.getElementById('code-content');
+      const codeFilename = document.getElementById('code-filename');
+      const buttons = document.querySelectorAll('.code-file-btn');
+      
+      // Update filename
+      codeFilename.textContent = filename;
+      
+      // Show loading state
+      codeContent.textContent = 'Loading...';
+      
+      // Update active button
+      buttons.forEach(btn => btn.classList.remove('active'));
+      if (button) {
+        button.classList.add('active');
+      }
+      
+      try {
+        // Try different path options
+        let filePath = `./tank-battle-code/${filename}.txt`;
+        let response = await fetch(filePath);
+        
+        // If that doesn't work, try absolute path from root
+        if (!response.ok) {
+          filePath = `projects/tank-battle-code/${filename}.txt`;
+          response = await fetch(filePath);
+        }
+        
+        console.log('Loading file:', filePath);
+        console.log('Response status:', response.status);
+        
+        if (response.ok) {
+          const code = await response.text();
+          codeContent.textContent = code;
+        } else {
+          codeContent.textContent = `// Error: Could not load ${filename}\n// Status: ${response.status} ${response.statusText}\n// Tried: ./tank-battle-code/${filename}.txt\n// Tried: projects/tank-battle-code/${filename}.txt`;
+        }
+      } catch (error) {
+        console.error('Error loading file:', error);
+        codeContent.textContent = `// Error loading ${filename}\n// ${error.message}\n// Current URL: ${window.location.href}`;
+      }
+      
+      // Scroll to viewer
+      setTimeout(() => {
+        document.getElementById('code-viewer').scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'nearest' 
+        });
+      }, 100);
+    }
+  </script>
+</body>
+</html>
+
