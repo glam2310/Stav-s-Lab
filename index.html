@@ -1,67 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Stav's Lab</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stav's Lab - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
 </head>
 <body>
-  <header>
-    <h1>Stav's Lab</h1>
-    <nav>
-      <button onclick="scrollToSection('about')" class="menu-btn">About</button>
-      <button  onclick="scrollToSection('projects')" class="menu-btn">My Projects</button>
-      <button  onclick="scrollToSection('contact')" class="menu-btn">Contact</button>
-    </nav>
-  </header>
-  
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>
-        A third-year Computer Science student at MTA with a strong focus on practical, hands-on learning.
-        This portfolio includes projects from my studies as well as independent work.</p>
-    </section>
-    
-    <section id="projects">
-      <h2>My Projects</h2>
-      <div class="project-list">
-        <a href="projects/tank-battle.html" class="project-card">
-          <h3>Tank Battle – C++ Console Game</h3>
-          <p>Tank Battle is an object-oriented tank combat game written in C++ as part of an academic course project.</p>
-        </a>
-        <div class="project-card" style="opacity: 0.6; cursor: default;">
-          <h3>Cooking up something new...</h3>
-          <p>New projects in the works - stay tuned!</p>
-        </div>
-        <div class="project-card" style="opacity: 0.6; cursor: default;">
-          <h3>Cooking up something new...</h3>
-          <p>New projects in the works - stay tuned!</p>
-        </div>
-      </div>
-    </section>
-    
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <form id="contact-form">
-        <input type="email" id="email" placeholder="Your Email" required>
-        <textarea id="message" placeholder="Your Message..." required></textarea>
-        <button type="submit" class="contact-btn">Send</button>
-      </form>
-      <div id="form-status"></div>
-    </section>
-
-  <footer>
-    &copy; 2025  Stav's Lab
-  </footer>
-  
-  </main>
-
-  <!-- Background sparkles container -->
-  <div id="sparks-container"></div>
-
-  <script src="script.js"></script>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<a class="brand" href="#top">Stav Glam</a>
+<nav aria-label="Main">
+<a class="btn ghost" href="#research">Research</a>
+<div class="menu"><a class="btn ghost" href="#projects">Projects</a><div class="sub"><a class="btn ghost" href="#academic">Academic Projects</a></div></div>
+<a class="btn ghost" href="#certifications">Certifications</a>
+<a class="btn primary" href="#contact">Contact</a>
+</nav>
+</header>
+<section id="top" class="row" style="flex-direction:row;align-items:center">
+<div style="display:flex;flex-direction:column;gap:28px;flex-basis:480px">
+<div class="mono muted">AWS Certified AI Practitioner</div>
+<h1>Stav's Lab<br><span class="accent">Portfolio</span></h1>
+<p class="muted">B.Sc. Computer Science graduate. This portfolio presents my projects and certifications.</p>
+</div>
+<nav class="card" aria-label="Highlights"><div class="mono muted">start here</div><a class="step go" style="animation-delay:0s" href="projects/smart-shopping.html"><b>Smart Shopping</b><span class="muted">Flagship project</span></a><a class="step go" style="animation-delay:2s" href="#certifications"><b>Certifications</b><span class="muted">AWS</span></a><a class="step go" style="animation-delay:4s" href="https://github.com/glam2310"><b>GitHub</b><span class="muted">More code</span></a></nav>
+</section>
+<section id="research"><h2>Research</h2><div class="card dashed muted">Coming soon</div></section>
+<section id="projects"><h2>Projects</h2>
+<h3 id="academic" class="chip">Academic Projects</h3>
+<article class="card hover">
+<div class="mono" style="color:var(--b)">Flagship · Built with Mor Greenberg</div>
+<h3>Smart Shopping</h3>
+<p>A config-driven price comparison platform for Israeli retail that shows, on the product page, where the same item costs less.</p>
+<img class="shot" src="images/smart-shopping.png" width="598" height="834" alt="Smart Shopping popup comparing the price of a perfume between two stores, with the cheaper offer highlighted">
+<div><h4>Architecture</h4><p class="muted">Three principles guide it: separate processes (extension, API server, scraper service), one configuration contract for every store (SITES_CONFIG), and fast perceived speed (cache first, then streaming over SSE). Products are identified by their EAN barcode.</p></div>
+<div class="row">
+<div><h4>Challenge: cold-start latency</h4><p class="muted">A first lookup needs a real headless browser. The scraper runs separately and reuses a warm Puppeteer cluster, stores are scraped in parallel, and results are cached in PostgreSQL for 24 hours.</p></div>
+<div><h4>Challenge: inconsistent stores</h4><p class="muted">Retailers expose barcodes and page structure differently. Each store's extraction and navigation rules live in configuration, so a site change is fixed there and not in the core scraper.</p></div>
+</div>
+<div class="tags mono"><span>Node.js</span><span>Express</span><span>Puppeteer Cluster</span><span>PostgreSQL</span><span>Chrome Extension (MV3)</span><span>Server-Sent Events</span><span>REST API</span><span>Microservices</span><span>Web Scraping</span></div>
+<div class="links"><a class="btn primary" href="projects/smart-shopping.html">Full case study</a><a class="btn ghost outline" href="https://github.com/glam2310/smart-shopping">GitHub: glam2310/smart-shopping</a></div>
+</article>
+</section>
+<section id="certifications"><h2>Certifications</h2>
+<div class="row">
+<article class="card hover"><img class="badge" src="https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/linkedin_thumb_image.png" alt="AWS Certified AI Practitioner badge"><h3>AWS Certified AI Practitioner</h3><div class="mono muted">AIF-C01 · December 2026</div><div class="links"><a class="btn ghost outline" href="https://www.credly.com/badges/7b1e68fc-8379-45f9-aecf-df3251baac61/public_url">Verify on Credly</a></div></article>
+<article class="card dashed"><div class="chip">In progress</div><h3>AWS Certified Solutions Architect - Associate</h3><div class="mono muted">SAA-C03</div></article>
+</div>
+<h3>Education</h3>
+<div class="card">B.Sc. in Computer Science, The Academic College of Tel Aviv-Yaffo (2026)</div>
+</section>
+<section id="contact" class="card"><h2>Get in touch</h2><p class="muted">Questions about a project? Find me on GitHub.</p><div class="links"><a class="btn primary" href="https://github.com/glam2310">GitHub: glam2310</a></div></section>
+<footer>&copy; 2026 Stav Glam</footer>
+</div>
+<script src="lab.js"></script>
 </body>
 </html>
-
